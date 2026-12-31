@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="color-scheme" content="dark" />
+	<meta name="site-kind" content="software" />
+	<title>ReturnMint for WooCommerce | Convert Cash Refunds Into Store Credit &amp; Exchanges</title>
+	<meta name="description" content="Self-serve WooCommerce returns portal that converts cash refunds into instant single-use store credit coupons and in-stock size exchanges. Guest-friendly, HPOS-native, and flat annual licensing." />
+	<link rel="icon" type="image/png" href="logo-128x128.png" />
+	<style>
+		:focus-visible { outline: 2px solid #2db89a; outline-offset: 2px; }
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+		}
+	</style>
+	<link rel="stylesheet" href="assets/lib/lenis.css" />
+	<link rel="stylesheet" href="assets/diagrams/diagram.css" />
+	<link rel="stylesheet" href="assets/moments/word-highlight/moment.css" />
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to content</a>
+
+	<header class="site-header">
+		<div class="wrap-wide nav-row">
+			<a class="brand" href="index.html">
+				<img class="brand-logo" src="logo-128x128.png" width="28" height="28" alt="" />
+				<span>ReturnMint</span>
+			</a>
+			<nav class="nav-links" aria-label="Main navigation">
+				<a href="#flow">Return flow</a>
+				<a href="#sandbox">Portal demo</a>
+				<a href="#architecture">Architecture</a>
+				<a href="#roi">Retention math</a>
+				<a href="#pricing">Licenses</a>
+				<a href="compare/loop-returns-woocommerce.html">Comparisons</a>
+				<a href="docs/index.html">Docs</a>
+			</nav>
+			<div class="nav-actions">
+				<a class="btn btn-primary btn-sm nav-cta-desktop" href="#pricing">Get ReturnMint Pro</a>
+				<button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+			</div>
+		</div>
+		<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+			<div class="mobile-nav-list">
+				<a href="#flow">Return flow</a>
+				<a href="#sandbox">Portal demo</a>
+				<a href="#architecture">Architecture</a>
+				<a href="#roi">Retention math</a>
+				<a href="#pricing">Licenses</a>
+				<a href="compare/loop-returns-woocommerce.html">Loop Returns comparison</a>
+				<a href="compare/aftership-returns-woocommerce.html">AfterShip comparison</a>
+				<a href="docs/index.html">Setup documentation</a>
+			</div>
+		</nav>
+	</header>
+
+	<main id="main-content">
+		<section class="hero-band">
+			<div class="hero-fx-layer" id="hero-fx-layer" aria-hidden="true"></div>
+			<div class="wrap-wide hero-grid">
+				<div>
+					<p class="kicker">Native WordPress plugin for WooCommerce</p>
+					<h1 class="hero-title">
+						<span class="reveal-line"><span>Turn WooCommerce returns into</span></span>
+						<span class="reveal-line"><span>instant native store credit.</span></span>
+					</h1>
+					<p class="hero-lead">
+						Shoppers enter an order number and billing email, choose bonus store credit or an in-stock size swap, and receive a single-use WooCommerce coupon the moment you approve.
+					</p>
+					<div class="hero-cta-row">
+						<a class="btn btn-primary" href="#sandbox">Test the return portal</a>
+						<a class="btn btn-secondary" href="#pricing">Compare licenses</a>
+					</div>
+					<div class="hero-specs">
+						<div class="hero-spec">
+							<span class="hero-spec-val">0 KB</span>
+							<span class="hero-spec-label">Assets loaded on your shop, product, or checkout pages</span>
+						</div>
+						<div class="hero-spec">
+							<span class="hero-spec-val">HPOS native</span>
+							<span class="hero-spec-label">Dedicated indexed table with Cart and Checkout Blocks support</span>
+						</div>
+						<div class="hero-spec">
+							<span class="hero-spec-val">$0 / mo SaaS</span>
+							<span class="hero-spec-label">Runs on your WordPress server with flat annual licensing</span>
+						</div>
+					</div>
+				</div>
+
+				<aside class="voucher-specimen" aria-label="Live return authorization voucher specimen">
+					<div class="voucher-top">
+						<span class="voucher-heading">Return authorization slip</span>
+						<span class="voucher-ref">Order #4821</span>
+					</div>
+					<div class="voucher-body">
+						<div class="voucher-item-row">
+							<div>
+								<span class="voucher-item-name">Merino Zip Jacket, Size M</span>
+								<span class="voucher-item-sku">Synthetic order preview for the portal below</span>
+							</div>
+							<strong>$120.00</strong>
+						</div>
+						<div class="voucher-compare">
+							<div class="voucher-line voucher-line-refund" id="hero-refund-line">
+								<span>Standard cash refund (bank outflow)</span>
+								<strong>-$120.00</strong>
+							</div>
+							<div class="voucher-line voucher-line-credit">
+								<span>Instant store credit (+10% incentive)</span>
+								<strong>+$132.00</strong>
+							</div>
+						</div>
+					</div>
+					<hr class="voucher-perforation" />
+					<div class="voucher-stub">
+						<div class="voucher-stub-head">
+							<span class="voucher-stub-title">Live demo voucher ledger</span>
+							<span class="voucher-stamp" id="hero-voucher-stamp">Awaiting approval</span>
+						</div>
+						<div class="voucher-kpis">
+							<div class="voucher-kpi voucher-kpi-credit">
+								<span class="voucher-kpi-label">Demo revenue retained</span>
+								<strong class="voucher-kpi-val" id="hero-retained">$0.00</strong>
+							</div>
+							<div class="voucher-kpi">
+								<span class="voucher-kpi-label">Coupons minted</span>
+								<strong class="voucher-kpi-val" id="hero-coupons">0</strong>
+							</div>
+						</div>
+						<div class="voucher-code-strip">
+							<span>Latest email-locked WC_Coupon</span>
+							<span class="voucher-code-val" id="hero-voucher-code">Pending demo</span>
+						</div>
+					</div>
+				</aside>
+			</div>
+		</section>
+
+		<section class="flow-band" id="flow">
+			<div class="wrap-wide">
+				<div class="band-header-split">
+					<div>
+						<p class="kicker">Automated return routing</p>
+						<h2 class="section-title">One order lookup. Three native WooCommerce outcomes.</h2>
+					</div>
+					<p class="section-sub">
+						ReturnMint checks return window and SKU rules locally on your WordPress server, then routes every shopper toward store credit or an instant exchange before cash ever leaves your account.
+					</p>
+				</div>
+
+				<div class="panel flow-panel">
+					<div class="dg" id="returnmint-flow-dg" data-diagram>
+						<script type="application/json">
+						{
+							"layout": "lanes",
+							"ground": "glow dots",
+							"curve": "elbow",
+							"size": "card",
+							"alt": "Order lookup #4821 enters ReturnMint Policy Engine and splits into Instant Store Credit with +10% bonus WC_Coupon, In-Stock Variant Swap HPOS order, or Controlled Cash Refund.",
+							"input": {
+								"label": "Order #4821",
+								"icon": "assets/icons/rm-order.svg",
+								"sub": "Guest lookup + IP limit"
+							},
+							"core": {
+								"label": "ReturnMint",
+								"icon": "logo-128x128.png"
+							},
+							"lanes": [
+								{
+									"label": "Instant Store Credit",
+									"icon": "assets/icons/rm-credit.svg",
+									"done": true,
+									"sub": "+10% bonus WC_Coupon"
+								},
+								{
+									"label": "In-Stock Size Swap",
+									"icon": "assets/icons/rm-swap.svg",
+									"done": true,
+									"sub": "Linked $0 HPOS order"
+								},
+								{
+									"label": "Cash Refund",
+									"icon": "assets/icons/rm-refund.svg",
+									"done": true,
+									"sub": "Optional restocking fee"
+								}
+							],
+							"motion": {
+								"cycle": 3.2
+							}
+						}
+						</script>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="workbench-band" id="sandbox">
+			<div class="wrap-wide">
+				<div class="band-header-split">
+					<div>
+						<p class="kicker">Interactive return workbench</p>
+						<h2 class="section-title">Walk through a real return in fifteen seconds</h2>
+					</div>
+					<p class="section-sub">
+						Run the pre-filled synthetic order on the left as a guest shopper, then approve it inside the merchant queue on the right to mint a native WooCommerce credit code.
+					</p>
+				</div>
+
+				<div class="sandbox-workbench">
+					<div class="workbench-pane">
+						<div class="workbench-bar">
+							<span class="workbench-bar-title">Shopper portal (<code>[returnmint_portal]</code>)</span>
+							<span class="workbench-tag">Order #4821</span>
+						</div>
+
+						<ol class="sb-steps" aria-label="Return portal steps">
+							<li class="is-active" data-step="1">1. Order lookup</li>
+							<li data-step="2">2. Resolution</li>
+							<li data-step="3">3. Confirmation</li>
+						</ol>
+
+						<div id="sb-step-1">
+							<div class="form-row">
+								<label for="sb-order">Order number</label>
+								<input id="sb-order" type="text" value="#4821" />
+							</div>
+							<div class="form-row">
+								<label for="sb-email">Billing email</label>
+								<input id="sb-email" type="email" value="maya.chen@example.com" />
+							</div>
+							<button class="btn btn-primary" id="sb-lookup-btn" type="button">Find my order</button>
+							<p class="micro-note">Guest checkout works directly with an order number and billing email, with rate-limited lookup protection.</p>
+						</div>
+
+						<div id="sb-step-2" hidden>
+							<div class="meta-strip">
+								<span><strong>Order #4821</strong></span>
+								<span>22 days remaining in 30-day window</span>
+							</div>
+							<p class="sub-label">1. Select item to return</p>
+							<div class="sb-items" id="sb-items"></div>
+
+							<div class="form-row">
+								<label for="sb-reason">2. Return reason</label>
+								<select id="sb-reason">
+									<option value="Too small">Too small</option>
+									<option value="Too large">Too large</option>
+									<option value="Changed my mind">Changed my mind</option>
+									<option value="Quality not as expected">Quality not as expected</option>
+								</select>
+							</div>
+
+							<p class="sub-label">3. Choose resolution</p>
+							<div class="sb-resolutions" id="sb-resolutions"></div>
+
+							<div class="form-row" id="sb-exchange-wrap" hidden>
+								<label for="sb-exchange-size">Choose in-stock replacement size</label>
+								<select id="sb-exchange-size">
+									<option value="Size L (In Stock)">Size L (In Stock)</option>
+									<option value="Size XL (In Stock)">Size XL (In Stock)</option>
+								</select>
+							</div>
+
+							<div class="sb-btn-row">
+								<button class="btn btn-secondary" id="sb-back-btn" type="button">Back to lookup</button>
+								<button class="btn btn-primary" id="sb-submit-btn" type="button">Submit return request</button>
+							</div>
+						</div>
+
+						<div id="sb-step-3" hidden>
+							<span class="status-pill status-approved">RMA logged</span>
+							<h3 id="sb-result-title" style="margin-top: 12px;"></h3>
+							<p id="sb-result-body" style="margin-top: 8px; color: var(--muted);"></p>
+							<div class="coupon-preview" id="sb-coupon-preview" hidden></div>
+							<button class="btn btn-secondary" id="sb-reset-btn" type="button">Run another test</button>
+						</div>
+					</div>
+
+					<div class="workbench-pane">
+						<div class="workbench-bar">
+							<span class="workbench-bar-title">Merchant approval queue</span>
+							<span class="workbench-tag workbench-tag-live">Live state</span>
+						</div>
+						<p class="micro-note" style="margin-top: 0; margin-bottom: 16px;">
+							Submit a request on the left, then click <strong>Approve</strong> below to mint the email-locked coupon and update retained revenue.
+						</p>
+						<div id="sb-admin-queue" class="queue-list">
+							<div class="queue-empty-box">
+								Queue awaiting submission. Run the synthetic lookup for Order #4821 on the left, then approve it here to mint an email-locked <code>RM-</code> coupon.
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="statement-band" data-moment="word-highlight">
+			<div class="wrap-editorial">
+				<p class="mo-wh__text">
+					Every cash refund leaves your store forever. <strong>ReturnMint</strong> keeps that revenue inside WooCommerce by converting return requests into <strong>instant bonus store credit</strong> and <strong>zero-friction size swaps</strong>, with zero monthly SaaS bills.
+				</p>
+			</div>
+		</section>
+
+		<section class="capabilities-band" id="architecture">
+			<div class="wrap-editorial capabilities-split">
+				<div class="capabilities-sticky">
+					<p class="kicker">Native WooCommerce engineering</p>
+					<h2 class="section-title">Built like core WooCommerce, not an external widget</h2>
+					<p class="section-sub">
+						ReturnMint stores return requests in one indexed database table, writes standard WooCommerce coupons, and stays off your storefront until a shopper visits <code>/returns</code>.
+					</p>
+
+					<table class="arch-table" aria-label="Technical specifications">
+						<tbody>
+							<tr>
+								<th scope="row">Storage table</th>
+								<td><code>wp_returnmint_requests</code></td>
+							</tr>
+							<tr>
+								<th scope="row">Storefront JS/CSS</th>
+								<td>0 KB outside <code>[returnmint_portal]</code></td>
+							</tr>
+							<tr>
+								<th scope="row">Credit engine</th>
+								<td>Native single-use <code>WC_Coupon</code></td>
+							</tr>
+							<tr>
+								<th scope="row">Order API</th>
+								<td>WooCommerce HPOS CRUD</td>
+							</tr>
+							<tr>
+								<th scope="row">Lookup security</th>
+								<td>Nonce, IP limit, <code>hash_equals()</code></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="ledger-wrap">
+					<div class="ledger-rail" aria-hidden="true">
+						<span class="ledger-rail-fill"></span>
+					</div>
+					<ul class="ledger-list">
+						<li class="ledger-row">
+							<span class="ledger-cat">Store credit</span>
+							<div>
+								<h3>Reward shoppers for keeping money in your store</h3>
+								<p>Offer an automatic +5% to +25% bonus when shoppers pick store credit over a cash refund. On approval, ReturnMint mints a single-use WooCommerce coupon locked strictly to their billing email.</p>
+							</div>
+						</li>
+						<li class="ledger-row">
+							<span class="ledger-cat">Policy guardrails</span>
+							<div>
+								<h3>Enforce return windows before tickets hit support</h3>
+								<p>Set a 14-day or 30-day return cutoff and exclude final-sale SKUs or categories. Ineligible items are stopped cleanly during order lookup instead of turning into inbox arguments.</p>
+							</div>
+						</li>
+						<li class="ledger-row">
+							<span class="ledger-cat">Variant swaps</span>
+							<div>
+								<h3>Turn wrong-size returns into instant exchanges</h3>
+								<p>Present live in-stock variations inside the portal and generate a linked $0 replacement order directly through WooCommerce HPOS when you approve the swap.</p>
+							</div>
+						</li>
+						<li class="ledger-row">
+							<span class="ledger-cat">Auto-approval</span>
+							<div>
+								<h3>Clear small returns while you are away</h3>
+								<p>Configure Pro to auto-approve store-credit requests below your chosen dollar limit and email the customer their single-use credit code without manual review.</p>
+							</div>
+						</li>
+						<li class="ledger-row">
+							<span class="ledger-cat">Zero bloat</span>
+							<div>
+								<h3>Zero scripts added to your shop or checkout pages</h3>
+								<p>ReturnMint enqueues its stylesheet and vanilla JavaScript strictly on the page carrying <code>[returnmint_portal]</code>, leaving Core Web Vitals and checkout speed untouched.</p>
+							</div>
+						</li>
+						<li class="ledger-row">
+							<span class="ledger-cat">Hardened lookup</span>
+							<div>
+								<h3>Protected against order-number scraping and CSV injection</h3>
+								<p>Guest lookups enforce IP rate limiting, WordPress nonces, timing-safe email verification, duplicate-claim locks, and formula-safe accounting CSV exports.</p>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="roi-band" id="roi">
+			<div class="wrap-wide">
+				<p class="kicker">Refund retention math</p>
+				<h2 class="section-title">See how much refund cash stays in your store</h2>
+				<p class="section-sub">Move the three sliders to match your monthly volume and return rate. All arithmetic updates live in your browser.</p>
+
+				<div class="roi-grid">
+					<div class="roi-controls">
+						<div>
+							<div class="slider-top">
+								<label for="roi-rev">Monthly store revenue</label>
+								<strong id="roi-rev-val">$15,000</strong>
+							</div>
+							<input type="range" id="roi-rev" min="2000" max="200000" step="1000" value="15000" />
+							<div class="slider-scale">
+								<span>$2,000</span>
+								<span>$200,000</span>
+							</div>
+						</div>
+
+						<div>
+							<div class="slider-top">
+								<label for="roi-rate">Return rate</label>
+								<strong id="roi-rate-val">8%</strong>
+							</div>
+							<input type="range" id="roi-rate" min="2" max="30" step="1" value="8" />
+							<div class="slider-scale">
+								<span>2% returns</span>
+								<span>30% returns</span>
+							</div>
+						</div>
+
+						<div>
+							<div class="slider-top">
+								<label for="roi-conv">Returns converted to store credit or exchange</label>
+								<strong id="roi-conv-val">35%</strong>
+							</div>
+							<input type="range" id="roi-conv" min="10" max="70" step="5" value="35" />
+							<div class="slider-scale">
+								<span>10% credit</span>
+								<span>70% credit</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="roi-ledger">
+						<div class="roi-bar-head">
+							<span>Retained via credit &amp; swaps</span>
+							<span>Remaining cash refunds</span>
+						</div>
+						<div class="roi-bar-track" aria-hidden="true">
+							<span class="roi-bar-saved" id="roi-bar-saved"></span>
+						</div>
+
+						<div class="roi-line roi-line-loss">
+							<span class="roi-line-label">Annual cash refunds today</span>
+							<strong class="roi-line-val" id="roi-lost">$14,400</strong>
+						</div>
+						<div class="roi-line roi-line-saved">
+							<span class="roi-line-label">Estimated annual revenue retained</span>
+							<strong class="roi-line-val" id="roi-saved">$5,040</strong>
+						</div>
+						<div class="roi-line roi-line-cost">
+							<span class="roi-line-label">ReturnMint Pro single-site cost</span>
+							<strong class="roi-line-val">$79 / year</strong>
+						</div>
+						<p class="roi-payback-note">
+							At these assumptions, retained store credit equals <strong id="roi-payback">64x the $79 annual license</strong>.
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="licenses-band" id="pricing">
+			<div class="wrap-editorial">
+				<p class="kicker">Flat annual licensing</p>
+				<h2 class="section-title">Pay once per year. Keep every dollar of upside.</h2>
+				<p class="section-sub">Install the free GPLv2+ release from WordPress.org, or lock in a Founding 20 Pro license before public directory launch.</p>
+
+				<div class="license-grid">
+					<article class="license-block">
+						<div class="license-banner">
+							<span>Founding 20 launch offer</span>
+							<span>Code FOUNDING20 applied</span>
+						</div>
+						<div class="license-body">
+							<h3>Pro Single Site</h3>
+							<p class="price-figure">
+								$49 <span class="price-period">/ year</span> <s class="price-old">$79</s>
+							</p>
+							<p class="license-desc">Full refund-to-credit incentives, instant exchanges, and hands-free auto-approval for one WooCommerce store.</p>
+							<ul class="license-list">
+								<li>Bonus store credit incentive (+5% to +25%)</li>
+								<li>Instant in-stock variant and size exchanges via HPOS</li>
+								<li>Auto-approval dollar threshold rules</li>
+								<li>Optional cash-refund restocking fee</li>
+								<li>Formula-safe accounting CSV export</li>
+							</ul>
+							<button class="btn btn-primary btn-full js-open-modal" data-action="checkout" data-licenses="1" data-billing="annual" data-pricing-id="148589" data-coupon="FOUNDING20" data-plan="Pro Single Site — $49/yr Founding Offer" type="button">Claim Founding Single ($49/yr)</button>
+						</div>
+					</article>
+
+					<article class="license-block license-block-agency">
+						<div class="license-banner license-banner-brass">
+							<span>Limited to first 20 buyers</span>
+							<span>25 WooCommerce sites</span>
+						</div>
+						<div class="license-body">
+							<h3>Agency &amp; Founding Lifetime</h3>
+							<p class="price-figure">
+								$149 <span class="price-period">one-time</span> <s class="price-old">$699</s>
+							</p>
+							<p class="license-desc">Built for WooCommerce agencies and multi-brand operators replacing recurring monthly return SaaS fees.</p>
+							<ul class="license-list">
+								<li>Every Pro capability across up to 25 client stores</li>
+								<li>Lifetime updates for ReturnMint v1.x</li>
+								<li>Direct founder onboarding and priority bug fixes</li>
+								<li>Zero per-return or monthly SaaS charges</li>
+							</ul>
+							<button class="btn btn-brass btn-full js-open-modal" data-action="checkout" data-licenses="25" data-billing="lifetime" data-pricing-id="148591" data-coupon="FOUNDINGLTD" data-plan="Agency / Founding 20 Lifetime (25 Sites) — $149" type="button">Claim Founding Lifetime ($149)</button>
+						</div>
+					</article>
+				</div>
+
+				<div class="license-strip">
+					<div class="strip-item">
+						<div>
+							<h3>Free edition ($0 forever, GPLv2+)</h3>
+							<p>Guest <code>[returnmint_portal]</code>, return windows, SKU exclusions, 100% face-value store credit coupons, and HPOS compatibility.</p>
+						</div>
+						<button class="btn btn-secondary btn-sm js-open-modal" data-action="free" data-plan="Free Plugin (WordPress.org)" type="button">Download Free Release</button>
+					</div>
+					<div class="strip-item">
+						<div>
+							<h3>Pro Plus — 3 Sites ($149 / year)</h3>
+							<p>All Pro capabilities for operators running up to three separate WooCommerce storefronts.</p>
+						</div>
+						<button class="btn btn-secondary btn-sm js-open-modal" data-action="checkout" data-licenses="3" data-billing="annual" data-pricing-id="148590" data-coupon="" data-plan="Pro Plus (3 Sites) — $149/yr" type="button">Buy 3-Site License</button>
+					</div>
+				</div>
+
+				<p class="license-footnote">
+					Global VAT, invoicing, license keys, and automatic plugin updates are handled securely by Freemius. Every paid license includes a 14-day money-back guarantee.
+				</p>
+
+				<div class="answers-wrap" id="answers">
+					<h2 class="section-title">Technical answers before you install</h2>
+					<div class="qa-grid">
+						<div class="qa-item">
+							<h3>Does ReturnMint require a separate store-credit or wallet plugin?</h3>
+							<p>No. ReturnMint mints standard single-use WooCommerce coupons locked to the customer's billing email. They work out of the box with classic checkout, Block Checkout, and every payment gateway.</p>
+						</div>
+						<div class="qa-item">
+							<h3>Will it conflict with HPOS or slow down my checkout page?</h3>
+							<p>ReturnMint declares official compatibility with WooCommerce High-Performance Order Storage (HPOS) and Cart/Checkout Blocks, stores RMAs in its own indexed table, and enqueues zero assets outside your Returns page.</p>
+						</div>
+						<div class="qa-item">
+							<h3>Can guest shoppers submit returns without creating an account?</h3>
+							<p>Yes. Shoppers enter their order number and billing email. Built-in IP rate limiting, nonce verification, and timing-safe email matching prevent order-number probing.</p>
+						</div>
+						<div class="qa-item">
+							<h3>How does ReturnMint differ from Loop Returns or AfterShip Returns?</h3>
+							<p>Loop Returns is built for Shopify starting around $155+/month, and AfterShip bills monthly as an external SaaS. ReturnMint runs natively inside WordPress with flat annual licensing. Read the <a href="compare/loop-returns-woocommerce.html">Loop Returns breakdown</a> or <a href="compare/aftership-returns-woocommerce.html">AfterShip breakdown</a>.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap-wide footer-row">
+			<div>
+				<div class="footer-brand">
+					<img class="brand-logo" src="logo-128x128.png" width="24" height="24" alt="" />
+					<span>ReturnMint for WooCommerce</span>
+				</div>
+				<p class="footer-note">Native WordPress and WooCommerce returns and store-credit software. GPLv2+ licensed. Typography served locally under SIL OFL 1.1.</p>
+			</div>
+			<div class="footer-links">
+				<a href="compare/loop-returns-woocommerce.html">Loop Returns Alternative</a>
+				<a href="compare/aftership-returns-woocommerce.html">AfterShip Alternative</a>
+				<a href="docs/index.html">Documentation</a>
+				<a href="https://github.com/thebrave44/returnmint">GitHub</a>
+			</div>
+		</div>
+	</footer>
+
+	<div class="modal-backdrop" id="checkout-modal" hidden>
+		<div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+			<h3 id="modal-title">ReturnMint Free (GPLv2+)</h3>
+			<p id="modal-plan-label"></p>
+			<p class="micro-note" id="modal-body-note">
+				ReturnMint Free is submitted to the official WordPress.org Plugin Directory (<code>returnmint-for-woocommerce</code>). Once listed, install it in one click from WordPress under Plugins &gt; Add New, or claim a Founding Pro license for instant download via Freemius today.
+			</p>
+			<div class="modal-actions">
+				<button class="btn btn-primary btn-sm" id="modal-close-btn" type="button">Close</button>
+			</div>
+		</div>
+	</div>
+
+	<script src="assets/lib/gsap.min.js" defer></script>
+	<script src="assets/lib/ScrollTrigger.min.js" defer></script>
+	<script src="assets/lib/lenis.min.js" defer></script>
+	<script src="assets/lib/motion.js" defer></script>
+	<script src="design-motion.js" defer></script>
+	<script type="module" src="assets/studio-stage.js"></script>
+	<script src="https://checkout.freemius.com/js/v1/" defer></script>
+	<script src="app.js" defer></script>
+</body>
+</html>

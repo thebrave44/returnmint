@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thebrave44.github.io/returnmint/sitemap.xml

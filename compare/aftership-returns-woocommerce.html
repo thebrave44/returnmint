@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="color-scheme" content="dark" />
+	<meta name="site-kind" content="software" />
+	<title>AfterShip Returns Alternative for WooCommerce | ReturnMint</title>
+	<meta name="description" content="Compare ReturnMint vs. AfterShip Returns for WooCommerce stores: flat annual pricing, zero per-return SaaS fees, native HPOS storage, and instant store credit." />
+	<link rel="icon" type="image/png" href="../logo-128x128.png" />
+	<style>
+		:focus-visible { outline: 2px solid #2db89a; outline-offset: 2px; }
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+		}
+	</style>
+	<link rel="stylesheet" href="../assets/lib/lenis.css" />
+	<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to content</a>
+
+	<header class="site-header">
+		<div class="wrap-wide nav-row">
+			<a class="brand" href="../index.html">
+				<img class="brand-logo" src="../logo-128x128.png" width="28" height="28" alt="" />
+				<span>ReturnMint</span>
+			</a>
+			<nav class="nav-links" aria-label="Main navigation">
+				<a href="../index.html#sandbox">Portal demo</a>
+				<a href="../index.html#pricing">Licenses</a>
+				<a href="loop-returns-woocommerce.html">vs. Loop Returns</a>
+				<a href="aftership-returns-woocommerce.html" aria-current="page">vs. AfterShip</a>
+				<a href="../docs/index.html">Docs</a>
+			</nav>
+			<div class="nav-actions">
+				<a class="btn btn-primary btn-sm nav-cta-desktop" href="../index.html#pricing">Get ReturnMint Pro</a>
+				<button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+			</div>
+		</div>
+		<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+			<div class="mobile-nav-list">
+				<a href="../index.html">Home</a>
+				<a href="../index.html#sandbox">Portal demo</a>
+				<a href="../index.html#pricing">Licenses</a>
+				<a href="loop-returns-woocommerce.html">vs. Loop Returns</a>
+				<a href="../docs/index.html">Setup documentation</a>
+			</div>
+		</nav>
+	</header>
+
+	<main class="prose-band" id="main-content">
+		<div class="wrap-prose">
+			<p class="kicker">WooCommerce comparison, checked December 2026</p>
+			<h1 class="prose-title">AfterShip Returns Alternative for WooCommerce</h1>
+			<p class="prose-lead">
+				AfterShip Returns connects to WooCommerce as a hosted external SaaS billed monthly by return volume. ReturnMint runs natively inside WooCommerce with flat annual licensing and zero per-return fees.
+			</p>
+
+			<div class="table-scroll">
+				<table class="compare-table">
+					<thead>
+						<tr>
+							<th scope="col">Dimension</th>
+							<th scope="col">ReturnMint for WooCommerce</th>
+							<th scope="col">AfterShip Returns (Dec 2026)</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><strong>Architecture</strong></td>
+							<td>100% native WordPress plugin (custom indexed DB table)</td>
+							<td>External hosted SaaS connected via webhook/API</td>
+						</tr>
+						<tr>
+							<td><strong>Pricing model</strong></td>
+							<td>$0 Free or flat $79 per year Pro (unlimited returns)</td>
+							<td>Monthly SaaS tiers scaled by return volume</td>
+						</tr>
+						<tr>
+							<td><strong>Store credit delivery</strong></td>
+							<td>Native email-locked WooCommerce coupon (no extra wallet plugin)</td>
+							<td>Gift card / coupon sync depending on plan tier</td>
+						</tr>
+						<tr>
+							<td><strong>Checkout page footprint</strong></td>
+							<td>0 KB loaded outside the <code>/returns</code> page</td>
+							<td>External portal hosted on AfterShip domain</td>
+						</tr>
+						<tr>
+							<td><strong>Carrier tracking &amp; labels</strong></td>
+							<td>Not included in v1.0</td>
+							<td>Built-in multi-carrier label &amp; tracking suite</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<section class="prose-section">
+				<h2>Who should pick ReturnMint</h2>
+				<p>Independent WooCommerce stores and agencies managing multiple client shops that want predictable annual licensing, full database ownership, and fast bonus store-credit recovery without monthly per-return SaaS bills.</p>
+			</section>
+
+			<section class="prose-section">
+				<h2>Who should pick AfterShip Returns</h2>
+				<p>High-volume multi-channel brands shipping across dozens of global carriers that need automated return label generation, QR drop-off barcodes, and warehouse return-shipment tracking.</p>
+			</section>
+
+			<div class="prose-cta">
+				<a class="btn btn-primary" href="../index.html#sandbox">Test ReturnMint live</a>
+				<a class="btn btn-secondary" href="../index.html#pricing">Compare ReturnMint licenses</a>
+			</div>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap-wide footer-row">
+			<div>
+				<div class="footer-brand">
+					<img class="brand-logo" src="../logo-128x128.png" width="24" height="24" alt="" />
+					<span>ReturnMint for WooCommerce</span>
+				</div>
+				<p class="footer-note">Native WordPress and WooCommerce returns and store-credit software. GPLv2+ licensed.</p>
+			</div>
+			<div class="footer-links">
+				<a href="../index.html">Home</a>
+				<a href="loop-returns-woocommerce.html">Loop Returns Alternative</a>
+				<a href="../docs/index.html">Documentation</a>
+				<a href="https://github.com/thebrave44/returnmint">GitHub</a>
+			</div>
+		</div>
+	</footer>
+
+	<script src="../assets/lib/gsap.min.js" defer></script>
+	<script src="../assets/lib/ScrollTrigger.min.js" defer></script>
+	<script src="../assets/lib/lenis.min.js" defer></script>
+	<script src="../assets/lib/motion.js" defer></script>
+	<script src="../design-motion.js" defer></script>
+</body>
+</html>

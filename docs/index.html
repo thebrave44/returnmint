@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="color-scheme" content="dark" />
+	<meta name="site-kind" content="software" />
+	<title>ReturnMint Documentation | Setup, HPOS &amp; Troubleshooting</title>
+	<meta name="description" content="Complete self-serve setup and troubleshooting documentation for ReturnMint for WooCommerce." />
+	<link rel="icon" type="image/png" href="../logo-128x128.png" />
+	<style>
+		:focus-visible { outline: 2px solid #2db89a; outline-offset: 2px; }
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+		}
+	</style>
+	<link rel="stylesheet" href="../assets/lib/lenis.css" />
+	<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to content</a>
+
+	<header class="site-header">
+		<div class="wrap-wide nav-row">
+			<a class="brand" href="../index.html">
+				<img class="brand-logo" src="../logo-128x128.png" width="28" height="28" alt="" />
+				<span>ReturnMint</span>
+			</a>
+			<nav class="nav-links" aria-label="Main navigation">
+				<a href="../index.html#sandbox">Portal demo</a>
+				<a href="../index.html#pricing">Licenses</a>
+				<a href="../compare/loop-returns-woocommerce.html">Comparisons</a>
+				<a href="index.html" aria-current="page">Docs</a>
+			</nav>
+			<div class="nav-actions">
+				<a class="btn btn-primary btn-sm nav-cta-desktop" href="../index.html#pricing">Get ReturnMint Pro</a>
+				<button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+			</div>
+		</div>
+		<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+			<div class="mobile-nav-list">
+				<a href="../index.html">Home</a>
+				<a href="../index.html#sandbox">Portal demo</a>
+				<a href="../index.html#pricing">Licenses</a>
+				<a href="../compare/loop-returns-woocommerce.html">vs. Loop Returns</a>
+				<a href="../compare/aftership-returns-woocommerce.html">vs. AfterShip Returns</a>
+			</div>
+		</nav>
+	</header>
+
+	<main class="prose-band" id="main-content">
+		<div class="wrap-prose">
+			<p class="kicker">Self-serve plugin documentation</p>
+			<h1 class="prose-title">ReturnMint Setup &amp; Operations Guide</h1>
+			<p class="prose-lead">
+				Install ReturnMint on WordPress 6.4+ and WooCommerce 8.0+, publish your <code>/returns</code> portal, and configure store-credit incentives in under two minutes.
+			</p>
+
+			<section class="prose-section">
+				<h2>1. Two-minute installation</h2>
+				<ol>
+					<li>Install and activate <strong>ReturnMint for WooCommerce</strong> in WordPress under <code>Plugins &gt; Add New</code> (requires WordPress 6.4+, PHP 8.0+, WooCommerce 8.0+).</li>
+					<li>Open <code>WooCommerce &gt; ReturnMint</code> and click <strong>Create /returns Portal Page</strong>. ReturnMint publishes a page containing <code>[returnmint_portal]</code> automatically.</li>
+					<li>Link to <code>/returns</code> in your store footer and order confirmation emails.</li>
+				</ol>
+			</section>
+
+			<section class="prose-section">
+				<h2>2. Recommended retention settings</h2>
+				<ul>
+					<li><strong>Return window:</strong> 30 days (blocks late-return arguments automatically).</li>
+					<li><strong>Excluded SKUs:</strong> Add clearance or personalized product SKUs separated by commas.</li>
+					<li><strong>Bonus store credit (Pro):</strong> Set to <strong>10%</strong>. Shoppers see the higher instant credit value side-by-side with a standard 5-7 day cash refund.</li>
+					<li><strong>Auto-approve threshold (Pro):</strong> Set e.g. <code>50</code> so small store-credit requests issue coupons immediately while larger returns remain in your manual review queue.</li>
+				</ul>
+			</section>
+
+			<section class="prose-section">
+				<h2>3. How store-credit coupons work</h2>
+				<p>When a Store Credit request is approved, ReturnMint creates a native WooCommerce coupon prefixed with <code>RM-</code>:</p>
+				<ul>
+					<li><code>discount_type</code>: Fixed cart discount equal to item subtotal (+ Pro bonus if enabled).</li>
+					<li><code>usage_limit</code>: 1 total use (single-use).</li>
+					<li><code>customer_email</code>: Locked strictly to the order's billing email so codes cannot be shared publicly.</li>
+					<li><code>date_expires</code>: Automatically set using your configured expiry days (default 180 days).</li>
+				</ul>
+			</section>
+
+			<section class="prose-section">
+				<h2>4. Compatibility &amp; troubleshooting</h2>
+				<ul>
+					<li><strong>HPOS (High-Performance Order Storage):</strong> Supported natively. ReturnMint stores RMA records in <code>wp_returnmint_requests</code> and interacts with orders strictly via WooCommerce CRUD APIs.</li>
+					<li><strong>Guest lookup says "We could not find an eligible order":</strong> Verify (a) the order status is <em>Completed</em> or <em>Processing</em>, (b) the email matches the order's billing email, and (c) the order date falls inside your Return Window setting.</li>
+					<li><strong>Emails not arriving:</strong> ReturnMint sends via WordPress <code>wp_mail()</code>. For reliable inbox delivery, configure any free SMTP plugin (such as WP Mail SMTP or FluentSMTP) on your store.</li>
+					<li><strong>Clean uninstall:</strong> To remove ReturnMint's custom table and settings upon deletion, enable <em>Remove all ReturnMint data on uninstall</em> under Settings before deleting the plugin.</li>
+				</ul>
+			</section>
+
+			<div class="prose-cta">
+				<a class="btn btn-primary" href="../index.html#sandbox">Try the interactive portal</a>
+				<a class="btn btn-secondary" href="../index.html#pricing">View Free and Pro licenses</a>
+			</div>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap-wide footer-row">
+			<div>
+				<div class="footer-brand">
+					<img class="brand-logo" src="../logo-128x128.png" width="24" height="24" alt="" />
+					<span>ReturnMint for WooCommerce</span>
+				</div>
+				<p class="footer-note">Native WordPress and WooCommerce returns and store-credit software. GPLv2+ licensed.</p>
+			</div>
+			<div class="footer-links">
+				<a href="../index.html">Home</a>
+				<a href="../compare/loop-returns-woocommerce.html">Loop Returns Alternative</a>
+				<a href="../compare/aftership-returns-woocommerce.html">AfterShip Alternative</a>
+				<a href="https://github.com/thebrave44/returnmint">GitHub</a>
+			</div>
+		</div>
+	</footer>
+
+	<script src="../assets/lib/gsap.min.js" defer></script>
+	<script src="../assets/lib/ScrollTrigger.min.js" defer></script>
+	<script src="../assets/lib/lenis.min.js" defer></script>
+	<script src="../assets/lib/motion.js" defer></script>
+	<script src="../design-motion.js" defer></script>
+</body>
+</html>
